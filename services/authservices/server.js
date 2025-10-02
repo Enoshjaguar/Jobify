@@ -13,6 +13,6 @@ mongoose.connect('mongodb://localhost:27017/jobify')
     .then(() => console.log('MongoDB connected successfully'))
     .catch(err => console.error(err));
 
-app.get('/',(req,res)=>res.send("jobify auth service"))
+app.get('/',(req,res)=>res.send("this is the jobify"))
 
 app.listen(3000,()=>console.log('server initiated and running at port 3000'))
