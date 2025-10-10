@@ -16,7 +16,7 @@ const userschema = new mongoose.Schema({
     },
     careerlevel:{
         type:String,
-        enum:['student','fresher','experienced'],
+        enum:['student','fresher','experienced','recruiter'],
         default:'fresher'
     },
     password:{

@@ -37,7 +37,7 @@ const userlogin = async(req,res)=>{
         const user = await User.findOne({email})
         if(!user){
             console.log("user not found")
-            return res.status(401),json({message:"user not found please signup"})
+            return res.status(401).json({message:"user not found please signup"})
         }
         const isMatch = await bcrypt.compare(password,user.password)
         if(!isMatch){

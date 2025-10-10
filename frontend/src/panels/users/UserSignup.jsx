@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
 import axios from 'axios'
 import 'bootstrap/dist/css/bootstrap.min.css'
+import { useNavigate, Link } from 'react-router-dom'
 
 const UserSignup = () => {
+    const navigate = useNavigate()
     const [formdata,setFormData] = useState({
         fullname:'',
         email:'',
@@ -37,6 +39,7 @@ const UserSignup = () => {
             console.log(response)
             if(response.status===200){
                 alert("signup successfull")
+                navigate('/login')
             }
         } catch (error) {
             if(error.response.status===400){
@@ -55,7 +58,7 @@ const UserSignup = () => {
                             <h2>User Signup</h2>
                         </div>
                         <div className="card-body">
-                            <form>
+                            <form onSubmit={handlesubmit}>
                                 <div className="mb-3">
                                     <label className="form-label">Full Name</label>
                                     <input 
@@ -97,6 +100,7 @@ const UserSignup = () => {
                                         <option value="student">Student</option>
                                         <option value="fresher">Fresher</option>
                                         <option value="experienced">Experienced</option>
+                                        <option value="recruiter">Recruiter</option>
                                     </select>
                                 </div>
                                 <div className="mb-3">
@@ -120,12 +124,15 @@ const UserSignup = () => {
                                     />
                                 </div>
                                 <button 
-                                    onClick={handlesubmit} 
+                                    
                                     className="btn btn-primary w-100"
                                 >
                                     Signup
                                 </button>
                             </form>
+                            <div className="text-center">
+                    <p className="mb-0">Already have an account? <Link to="/login" className="btn btn-outline-secondary btn-sm ms-2">Login</Link></p>
+                </div>
                         </div>
                     </div>
                 </div>
