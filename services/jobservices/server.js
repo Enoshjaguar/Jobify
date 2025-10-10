@@ -10,5 +10,5 @@ mongoose.connect('mongodb://localhost:27017/jobify')
     .then(() => console.log('MongoDB connected successfully'))
     .catch(err => console.error(err));
 app.listen(5001,()=>{
-    console.log("server initiated and runnig")
+    console.log("server runned and initiated")
 })
